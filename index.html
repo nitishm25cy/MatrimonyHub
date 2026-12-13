@@ -1,0 +1,898 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#173f5f">
+
+  <title>MatrimonyHub | Bureau Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+
+    <a class="brand" href="#" data-page="dashboard">
+      <span class="brand-mark">M</span>
+      <span class="brand-copy">
+        <strong>Matrimony<span>Hub</span></strong>
+        <small>MATCHMAKING, MADE MEANINGFUL</small>
+      </span>
+    </a>
+
+    <div class="workspace-label">WORKSPACE</div>
+
+    <nav class="side-nav">
+
+      <a class="nav-link active" href="#" data-page="dashboard">
+        <span class="nav-icon">▦</span>Dashboard
+      </a>
+
+      <a class="nav-link" href="#" data-page="clients">
+        <span class="nav-icon">♙</span>Client Directory
+        <span class="nav-count" id="navClientCount">0</span>
+      </a>
+
+      <a class="nav-link" href="#" data-page="registration">
+        <span class="nav-icon">＋</span>Register Client
+      </a>
+
+      <a class="nav-link" href="#" data-page="matches">
+        <span class="nav-icon">♡</span>Matchmaking
+      </a>
+
+      <a class="nav-link" href="#" data-page="inquiries">
+        <span class="nav-icon">✉</span>Inquiries
+        <span class="nav-count alert-count">12</span>
+      </a>
+
+      <a class="nav-link" href="#" data-page="messages">
+        <span class="nav-icon">▤</span>Messages
+      </a>
+
+      <div class="workspace-label section-gap">INSIGHTS</div>
+
+      <a class="nav-link" href="#" data-page="stories">
+        <span class="nav-icon">✧</span>Success Stories
+      </a>
+
+      <a class="nav-link" href="#" data-page="reports">
+        <span class="nav-icon">▥</span>Reports & Analytics
+      </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+      <div class="help-card">
+        <div class="help-icon">?</div>
+        <strong>Need a hand?</strong>
+        <p>Visit the help center for tips and guidance.</p>
+        <a href="mailto:support@matrimonyhub.demo">Get support ↗</a>
+      </div>
+
+      <a class="nav-link" href="#" data-page="settings">
+        <span class="nav-icon">⚙</span>Settings
+      </a>
+
+      <div class="sidebar-profile">
+        <div class="avatar avatar-admin">AK</div>
+        <div class="profile-meta">
+          <strong>Admin Kumar</strong>
+          <small>Administrator</small>
+        </div>
+      </div>
+
+    </div>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <main class="main-area">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+
+      <div class="topbar-left">
+        <button class="icon-button menu-toggle" id="menuToggle">☰</button>
+
+        <div class="breadcrumb">
+          Workspace <span>/</span>
+          <strong id="breadcrumbTitle">Dashboard</strong>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+
+        <label class="search-box">
+          <span>⌕</span>
+          <input
+            id="globalSearch"
+            type="search"
+            placeholder="Search clients..."
+            aria-label="Search clients"
+          >
+          <kbd>⌘ K</kbd>
+        </label>
+
+        <button class="icon-button" id="themeToggle" title="Toggle dark mode">◐</button>
+
+        <button class="icon-button" id="notificationButton">
+          ♧<i></i>
+        </button>
+
+        <div class="topbar-divider"></div>
+
+        <div class="top-user">
+          <div class="avatar avatar-admin">AK</div>
+          <span>Admin Kumar</span>
+        </div>
+
+      </div>
+    </header>
+
+    <div class="content-wrap">
+
+      <!-- ================= DASHBOARD ================= -->
+
+      <section class="page-view active" id="dashboardPage">
+
+        <section class="welcome-row">
+
+          <div>
+            <p class="eyebrow" id="todayLabel">
+              THURSDAY, 10 DECEMBER 2026
+            </p>
+
+            <h1>Good morning, Admin <span class="wave">✦</span></h1>
+
+            <p class="welcome-subtitle">
+              Here's what's happening with your matchmaking bureau today.
+            </p>
+          </div>
+
+          <div class="welcome-actions">
+            <button class="button button-light" id="exportReport">
+              ↓ Export report
+            </button>
+
+            <button class="button button-primary" data-go="registration">
+              ＋ Add new client
+            </button>
+          </div>
+
+        </section>
+
+        <section class="stats-grid">
+
+          <article class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Total clients</span>
+              <span class="stat-icon blue">♙</span>
+            </div>
+            <div class="stat-value" id="totalClients">0</div>
+            <div class="stat-foot">
+              <span class="trend positive">↗ 12.8%</span> vs. last month
+            </div>
+            <div class="spark spark-blue"></div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Active matches</span>
+              <span class="stat-icon purple">♡</span>
+            </div>
+            <div class="stat-value">86</div>
+            <div class="stat-foot">
+              <span class="trend positive">↗ 8.2%</span> vs. last month
+            </div>
+            <div class="spark spark-purple"></div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">New inquiries</span>
+              <span class="stat-icon orange">✉</span>
+            </div>
+            <div class="stat-value">32</div>
+            <div class="stat-foot">
+              <span class="trend positive">↗ 5.4%</span> vs. last month
+            </div>
+            <div class="spark spark-orange"></div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Success stories</span>
+              <span class="stat-icon green">✧</span>
+            </div>
+            <div class="stat-value">24</div>
+            <div class="stat-foot">
+              <span class="trend positive">↗ 16.3%</span> vs. last month
+            </div>
+            <div class="spark spark-green"></div>
+          </article>
+
+        </section>
+
+        <section class="dashboard-grid">
+
+          <article class="panel growth-panel">
+
+            <div class="panel-heading">
+              <div>
+                <h2>Client growth</h2>
+                <p>Registration overview across the year</p>
+              </div>
+
+              <select class="select-control" id="chartRange">
+                <option>This year</option>
+                <option>Last 6 months</option>
+              </select>
+            </div>
+
+            <div class="chart-summary">
+              <strong id="chartTotal">
+                0 <span class="summary-up">↗ 12.8%</span>
+              </strong>
+              <small>Total registered clients</small>
+            </div>
+
+            <div class="chart-wrap">
+
+              <div class="y-labels">
+                <span>300</span>
+                <span>225</span>
+                <span>150</span>
+                <span>75</span>
+                <span>0</span>
+              </div>
+
+              <div class="chart-area">
+
+                <div class="chart-gridlines">
+                  <i></i><i></i><i></i><i></i><i></i>
+                </div>
+
+                <svg class="growth-chart" viewBox="0 0 700 220" preserveAspectRatio="none">
+
+                  <defs>
+                    <linearGradient id="areaFill" x1="0" x2="0" y1="0" y2="1">
+                      <stop offset="0%" stop-color="#4b91c8" stop-opacity=".24"/>
+                      <stop offset="100%" stop-color="#4b91c8" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+
+                  <path
+                    class="chart-area-fill"
+                    d="M0 184 C45 178 54 162 105 166 S165 145 210 151 S270 124 315 132 S375 112 420 116 S480 82 525 94 S585 59 630 65 S675 32 700 28 L700 220 L0 220Z"
+                  />
+
+                  <path
+                    class="chart-line"
+                    d="M0 184 C45 178 54 162 105 166 S165 145 210 151 S270 124 315 132 S375 112 420 116 S480 82 525 94 S585 59 630 65 S675 32 700 28"
+                  />
+
+                </svg>
+
+                <div class="x-labels">
+                  <span>Jan</span><span>Feb</span><span>Mar</span>
+                  <span>Apr</span><span>May</span><span>Jun</span>
+                  <span>Jul</span><span>Aug</span><span>Sep</span>
+                  <span>Oct</span><span>Nov</span><span>Dec</span>
+                </div>
+
+              </div>
+            </div>
+
+            <div class="chart-legend">
+              <span><i class="legend-dot"></i> New registrations</span>
+              <span>Updated just now</span>
+            </div>
+
+          </article>
+
+          <article class="panel activity-panel">
+
+            <div class="panel-heading">
+              <div>
+                <h2>Match activity</h2>
+                <p>Current matchmaking progress</p>
+              </div>
+
+              <button class="text-button" data-go="matches">View all ↗</button>
+            </div>
+
+            <div class="activity-total">
+              <strong>86</strong>
+              <span>Active matches</span>
+              <span class="activity-change">+8.2%</span>
+            </div>
+
+            <div class="donut-row">
+
+              <div class="donut-chart">
+                <div class="donut-center">
+                  <strong>86</strong>
+                  <small>Total</small>
+                </div>
+              </div>
+
+              <div class="donut-legend">
+                <div>
+                  <i class="legend-purple"></i>
+                  <span>Pending</span>
+                  <strong>38</strong>
+                </div>
+
+                <div>
+                  <i class="legend-blue"></i>
+                  <span>Accepted</span>
+                  <strong>29</strong>
+                </div>
+
+                <div>
+                  <i class="legend-orange"></i>
+                  <span>In discussion</span>
+                  <strong>19</strong>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="activity-footer">
+              <span class="status-pill status-good">On track</span>
+              Match engagement is up this month.
+            </div>
+
+          </article>
+
+        </section>
+
+        <section class="lower-grid">
+
+          <article class="panel">
+
+            <div class="panel-heading">
+              <div>
+                <h2>Recent clients</h2>
+                <p>Latest profiles added to your directory</p>
+              </div>
+
+              <button class="text-button" data-go="clients">
+                View all clients ↗
+              </button>
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>CLIENT</th>
+                    <th>PROFILE ID</th>
+                    <th>JOINED</th>
+                    <th>STATUS</th>
+                  </tr>
+                </thead>
+                <tbody id="recentClients"></tbody>
+              </table>
+            </div>
+
+          </article>
+
+          <article class="panel">
+
+            <div class="panel-heading">
+              <div>
+                <h2>Upcoming appointments</h2>
+                <p>Your schedule at a glance</p>
+              </div>
+              <span class="calendar-button">▦</span>
+            </div>
+
+            <div class="appointment-list">
+
+              <div class="appointment-item">
+                <div class="date-block">
+                  <strong>13</strong>
+                  <small>DEC</small>
+                </div>
+                <div class="appointment-info">
+                  <strong>Profile consultation</strong>
+                  <small>Priya Sharma · 10:30 AM</small>
+                </div>
+              </div>
+
+              <div class="appointment-item">
+                <div class="date-block">
+                  <strong>13</strong>
+                  <small>DEC</small>
+                </div>
+                <div class="appointment-info">
+                  <strong>Match discussion</strong>
+                  <small>Arjun Mehta · 02:00 PM</small>
+                </div>
+              </div>
+
+              <div class="appointment-item">
+                <div class="date-block">
+                  <strong>14</strong>
+                  <small>DEC</small>
+                </div>
+                <div class="appointment-info">
+                  <strong>New client meeting</strong>
+                  <small>Meera Nair · 11:00 AM</small>
+                </div>
+              </div>
+
+            </div>
+
+          </article>
+
+        </section>
+
+      </section>
+
+      <!-- ================= CLIENT DIRECTORY ================= -->
+
+      <section class="page-view" id="clientsPage">
+
+        <div class="page-heading">
+
+          <div>
+            <p class="eyebrow">CLIENT MANAGEMENT</p>
+            <h1>Client Directory</h1>
+            <p class="welcome-subtitle">
+              Manage, review and organise all registered profiles.
+            </p>
+          </div>
+
+          <button class="button button-primary" data-go="registration">
+            ＋ Add new client
+          </button>
+
+        </div>
+
+        <div class="directory-stats">
+          <div>
+            <span>Total profiles</span>
+            <strong id="directoryTotal">0</strong>
+          </div>
+
+          <div>
+            <span>Active</span>
+            <strong id="directoryActive">0</strong>
+          </div>
+
+          <div>
+            <span>Under review</span>
+            <strong id="directoryReview">0</strong>
+          </div>
+
+          <div>
+            <span>Inactive</span>
+            <strong id="directoryInactive">0</strong>
+          </div>
+        </div>
+
+        <div class="panel directory-panel">
+
+          <div class="directory-toolbar">
+
+            <div class="directory-search">
+              <span>⌕</span>
+              <input
+                id="clientSearch"
+                type="search"
+                placeholder="Search name or profile ID..."
+              >
+            </div>
+
+            <select id="genderFilter" class="select-control">
+              <option value="">All genders</option>
+              <option>Female</option>
+              <option>Male</option>
+              <option>Other</option>
+            </select>
+
+            <select id="statusFilter" class="select-control">
+              <option value="">All statuses</option>
+              <option>Active</option>
+              <option>Under review</option>
+              <option>Inactive</option>
+            </select>
+
+            <button class="button button-light" id="clearFilters">↺ Reset</button>
+
+          </div>
+
+          <div class="table-scroll">
+
+            <table class="directory-table">
+
+              <thead>
+                <tr>
+                  <th>CLIENT PROFILE</th>
+                  <th>PROFILE ID</th>
+                  <th>GENDER / AGE</th>
+                  <th>LOCATION</th>
+                  <th>JOINED DATE</th>
+                  <th>STATUS</th>
+                  <th>ACTIONS</th>
+                </tr>
+              </thead>
+
+              <tbody id="directoryRows"></tbody>
+
+            </table>
+
+          </div>
+
+          <div class="table-footer">
+            <span id="resultCount">Showing 0 profiles</span>
+            <span>Demo data is saved in this browser</span>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ================= REGISTRATION ================= -->
+
+      <section class="page-view" id="registrationPage">
+
+        <div class="page-heading">
+
+          <div>
+            <p class="eyebrow">PROFILE MANAGEMENT</p>
+            <h1 id="formHeading">Register a Client</h1>
+            <p class="welcome-subtitle">
+              Add the basic details to create a new client profile.
+            </p>
+          </div>
+
+          <button class="button button-light" data-go="clients">
+            ← Back to directory
+          </button>
+
+        </div>
+
+        <form class="panel client-form" id="clientForm">
+
+          <input type="hidden" id="editId">
+
+          <div class="form-section-title">
+            <span>01</span>
+            <div>
+              <h2>Personal information</h2>
+              <p>Basic details about the client</p>
+            </div>
+          </div>
+
+          <div class="form-grid">
+
+            <label>
+              Full name <b>*</b>
+              <input id="fullName" required maxlength="60" placeholder="Enter full name">
+            </label>
+
+            <label>
+              Gender <b>*</b>
+              <select id="gender" required>
+                <option value="">Select gender</option>
+                <option>Female</option>
+                <option>Male</option>
+                <option>Other</option>
+              </select>
+            </label>
+
+            <label>
+              Age <b>*</b>
+              <input id="age" type="number" min="18" max="80" required placeholder="Age">
+            </label>
+
+            <label>
+              Location <b>*</b>
+              <input id="location" required maxlength="60" placeholder="City, State">
+            </label>
+
+            <label>
+              Education
+              <input id="education" maxlength="80" placeholder="e.g. B.E. Computer Science">
+            </label>
+
+            <label>
+              Occupation
+              <input id="occupation" maxlength="80" placeholder="e.g. Software Engineer">
+            </label>
+
+            <label>
+              Marital status
+              <select id="marital">
+                <option>Never married</option>
+                <option>Divorced</option>
+                <option>Widowed</option>
+              </select>
+            </label>
+
+            <label>
+              Profile status
+              <select id="profileStatus">
+                <option>Active</option>
+                <option>Under review</option>
+                <option>Inactive</option>
+              </select>
+            </label>
+
+            <label class="full-width">
+              About client
+              <textarea id="about" rows="3" maxlength="350" placeholder="A short introduction (optional)"></textarea>
+            </label>
+
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="button button-light" data-go="clients">
+              Cancel
+            </button>
+
+            <button type="submit" class="button button-primary" id="saveClient">
+              Save client profile →
+            </button>
+          </div>
+
+        </form>
+
+      </section>
+
+      <!-- ================= MATCHMAKING MODULE ================= -->
+
+      <section class="page-view" id="matchesPage">
+
+        <div class="page-heading">
+
+          <div>
+            <p class="eyebrow">SMART MATCHMAKING</p>
+            <h1>Find meaningful matches</h1>
+            <p class="welcome-subtitle">
+              Discover potential profiles from your client directory.
+            </p>
+          </div>
+
+          <button class="button button-light" id="refreshMatches">
+            ↻ Refresh matches
+          </button>
+
+        </div>
+
+        <!-- MATCH FILTER PANEL -->
+
+        <div class="panel match-search-panel">
+
+          <div class="match-panel-heading">
+
+            <div>
+              <h2>Match preferences</h2>
+              <p>Select a client and refine the suggested profiles.</p>
+            </div>
+
+            <span class="match-heading-icon">♡</span>
+
+          </div>
+
+          <div class="match-filter-grid">
+
+            <label>
+              Select client
+              <select id="matchProfileSelect">
+                <option value="">Choose a client profile</option>
+              </select>
+            </label>
+
+            <label>
+              Minimum age
+              <input type="number" id="matchMinAge" min="18" max="80" placeholder="18">
+            </label>
+
+            <label>
+              Maximum age
+              <input type="number" id="matchMaxAge" min="18" max="80" placeholder="40">
+            </label>
+
+            <label>
+              Preferred location
+              <input type="text" id="matchLocation" placeholder="Any location">
+            </label>
+
+            <label>
+              Sort results
+              <select id="matchSort">
+                <option value="score">Highest compatibility</option>
+                <option value="age">Age: low to high</option>
+                <option value="name">Name: A to Z</option>
+              </select>
+            </label>
+
+          </div>
+
+          <div class="match-filter-actions">
+
+            <button class="button button-light" id="resetMatchFilters">
+              Reset filters
+            </button>
+
+            <button class="button button-primary" id="findMatches">
+              ♡ Find matches
+            </button>
+
+          </div>
+
+        </div>
+
+        <!-- MATCH STATISTICS -->
+
+        <div class="match-overview">
+
+          <div class="match-overview-card">
+            <div class="match-overview-icon">♙</div>
+            <div>
+              <span>Selected profile</span>
+              <strong id="selectedMatchName">Not selected</strong>
+            </div>
+          </div>
+
+          <div class="match-overview-card">
+            <div class="match-overview-icon purple">♡</div>
+            <div>
+              <span>Potential matches</span>
+              <strong id="matchCount">0</strong>
+            </div>
+          </div>
+
+          <div class="match-overview-card">
+            <div class="match-overview-icon green">✧</div>
+            <div>
+              <span>Best compatibility</span>
+              <strong id="bestMatchScore">—</strong>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- MATCH RESULTS -->
+
+        <div class="match-results-heading">
+
+          <div>
+            <h2>Suggested profiles</h2>
+            <p id="matchResultDescription">
+              Choose a client to discover potential matches.
+            </p>
+          </div>
+
+          <span class="match-result-badge" id="matchResultBadge">
+            0 profiles
+          </span>
+
+        </div>
+
+        <div class="match-results-grid" id="matchResults">
+
+          <div class="match-empty panel">
+            <div class="match-empty-icon">♡</div>
+            <h3>Your matches will appear here</h3>
+            <p>Select a client profile above and click Find matches.</p>
+          </div>
+
+        </div>
+
+        <div class="match-disclaimer">
+          <strong>About compatibility scores</strong>
+          <p>
+            These are sample, rule-based scores calculated from available
+            demo profile details. They are not predictions of relationship
+            success or assessments of personal suitability.
+          </p>
+        </div>
+
+      </section>
+
+      <!-- ================= OTHER MODULES ================= -->
+
+      <section class="page-view" id="placeholderPage">
+
+        <div class="empty-state panel">
+
+          <div class="empty-icon">✧</div>
+
+          <p class="eyebrow">COMING NEXT</p>
+
+          <h1 id="placeholderTitle">Module</h1>
+
+          <p>
+            This section is planned for the next development phase.
+          </p>
+
+          <button class="button button-primary" data-go="dashboard">
+            Back to dashboard
+          </button>
+
+        </div>
+
+      </section>
+
+      <!-- FOOTER -->
+
+      <footer class="page-footer">
+        <span>© 2026 MatrimonyHub. All rights reserved.</span>
+        <span>Made for meaningful connections ♡</span>
+      </footer>
+
+    </div>
+
+  </main>
+
+</div>
+
+<!-- MOBILE OVERLAY -->
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+<!-- TOAST -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- PROFILE MODAL -->
+<div class="modal-backdrop" id="profileModal">
+
+  <div class="profile-modal panel">
+
+    <button class="modal-close" id="closeModal">×</button>
+
+    <div id="profileDetails"></div>
+
+  </div>
+
+</div>
+
+<!-- DELETE CONFIRMATION MODAL -->
+<div class="confirm-backdrop" id="confirmModal">
+
+  <div class="confirm-box panel">
+
+    <div class="confirm-symbol">!</div>
+
+    <h2>Delete this profile?</h2>
+
+    <p>
+      This action will remove the client from this browser's demo records.
+    </p>
+
+    <div class="confirm-actions">
+
+      <button class="button button-light" id="cancelDelete">
+        Cancel
+      </button>
+
+      <button class="button button-danger" id="confirmDelete">
+        Delete profile
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
